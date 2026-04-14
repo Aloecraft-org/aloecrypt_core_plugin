@@ -1,0 +1,34 @@
+[package]
+name = "aloecrypt_core_plugin"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["Michael Godfrey", "aloecraft.org"]
+readme = "README.md"
+repository = "https://github.com/Aloecraft-org/aloecrypt_core_plugin"
+description = """
+"""
+keywords = ["crypto"]
+categories = [ "cryptography", "api-bindings", "web-assembly" ]
+
+[lib]
+crate-type = ["cdylib"]
+name = "aloecrypt_core_plugin"
+
+[profile.release]
+opt-level = "z"   # Optimizes aggressively for binary size rather than speed.
+lto = true        # Link-time optimization removes dead code across boundaries.
+codegen-units = 1 # Better optimization, slower compile time.
+panic = "abort"   # Removes unwinding code.
+strip = true      # Strips symbols and debug info from the Linux ELF binary.
+
+[package.metadata.cargo-machete]
+ignored = ["extism-pdk"]
+
+[dependencies]
+aloecrypt_core = { path = "../aloecrypt_core" }
+extism-pdk = "1.0"
+zerocopy = { version = "0.8.48", default-features = false, features = ["derive"]}
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
